@@ -9,4 +9,5 @@ dependencies = [
     "sqlmodel>=0.0.50",
     "pydantic-settings>=2.6.0",
     "uvicorn>=0.56.0",
+    "openai>=3.68.0",
 ]
