@@ -10,4 +10,7 @@ dependencies = [
     "pydantic-settings>=2.6.0",
     "uvicorn>=0.56.0",
     "openai>=3.68.0",
+    "httpx>=0.29.0",
+    "datasets>=5.2.0",
+    "pillow>=13.0.0",
 ]

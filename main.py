@@ -8,6 +8,7 @@ import app.models  # noqa: F401 — регистрирует таблицы SQLM
 from app.config import settings
 from app.database import init_db
 from app.routers import chat, health
+from app.routers import chat, health, hh
 
 
 @asynccontextmanager
@@ -33,6 +34,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health.router)
     app.include_router(chat.router, prefix=settings.api_v1_prefix)
+    app.include_router(hh.router, prefix=settings.api_v1_prefix)
 
     return app
 

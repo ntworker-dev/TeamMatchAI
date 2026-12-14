@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,6 +16,14 @@ class Settings(BaseSettings):
 
     # SQLite
     database_url: str = "sqlite:///./teammatch.db"
+
+    # HeadHunter API / Test Dataset
+    hh_mode: Literal["test", "real"] = "test"
+    hh_api_base_url: str = "https://api.hh.ru"
+    hh_access_token: str = ""
+    hh_user_agent: str = "TeamMatchAI/1.0 (contact@example.com)"
+    hh_dataset_path: str = "data/resumes.json"
+    hh_max_candidates_per_role: int = 3
 
     model_config = SettingsConfigDict(
         env_file=".env",
