@@ -42,7 +42,6 @@ async def get_saved_team_spec(
     session_id: str = Query(default="default", min_length=1),
     db: Session = Depends(get_session),
 ) -> list[RoleSearchSpec]:
-    """Посмотреть последние параметры поиска, сформированные DeepSeek для сессии."""
     return _load_saved_roles(session_id=session_id, db=db)
 
 
@@ -55,10 +54,6 @@ async def search_candidates(
     ),
     db: Session = Depends(get_session),
 ) -> TeamSearchResponse:
-    """
-    Отдельный метод подбора кандидатов по данным из ответа DeepSeek.
-    Режим работы (test / real) задаётся переменной HH_MODE в .env.
-    """
     roles = _load_saved_roles(session_id=session_id, db=db)
     limit = min(settings.hh_max_candidates_per_role, 3)
 
